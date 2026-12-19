@@ -1,243 +1,259 @@
+// ignore_for_file: sort_child_properties_last
+ 
+import 'package:flutter_sau_welcome_app/views/forgot_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'forgot_ui.dart';
-
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+ 
 class LoginUi extends StatefulWidget {
   const LoginUi({super.key});
-
+ 
   @override
   State<LoginUi> createState() => _LoginUiState();
 }
-
+ 
 class _LoginUiState extends State<LoginUi> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  bool _obscurePassword = true;
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _BackButton(onTap: () => Navigator.pop(context)),
-                  const SizedBox(height: 28),
-                  Text(
-                    'Welcome to SAU! Glad\nto see you, Again!',
-                    style: GoogleFonts.urbanist(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      height: 1.25,
-                      color: const Color(0xFF1E232C),
-                    ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: IntrinsicHeight(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    top: 65.5,
+                    left: 35,
+                    right: 35,
+                    bottom: 30,
                   ),
-                  const SizedBox(height: 28),
-                  TextField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(hintText: 'Enter your email'),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _passwordController,
-                    obscureText: _obscurePassword,
-                    decoration: InputDecoration(
-                      hintText: 'Enter your password',
-                      suffixIcon: IconButton(
-                        onPressed: () =>
-                            setState(() => _obscurePassword = !_obscurePassword),
-                        icon: Icon(
-                          _obscurePassword
-                              ? Icons.visibility_off_outlined
-                              : Icons.visibility_outlined,
-                          color: const Color(0xFF8391A1),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const ForgotUi()),
-                        );
-                      },
-                      child: Text(
-                        'Forgot Password?',
-                        style: GoogleFonts.urbanist(
-                          color: const Color(0xFF6A707C),
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1E232C),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      onPressed: () {
-                        final email = _emailController.text.trim();
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              email.isEmpty
-                                  ? 'Please enter your email.'
-                                  : 'Signed in as $email',
+                  child: Column(
+                    children: [
+                      // ปุ่มย้อนกลับ -------------
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: OutlinedButton(
+                          onPressed: () {
+                            // ย้อนกลับไปหน้าก่อนหน้า
+                            Navigator.pop(context);
+                          },
+                          child: Icon(
+                            Icons.arrow_back_ios_new,
+                            size: 20,
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            fixedSize: Size(
+                              60.5,
+                              60.5,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                        );
-                      },
-                      child: Text(
-                        'Login',
-                        style: GoogleFonts.urbanist(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  Row(
-                    children: [
-                      const Expanded(child: Divider(color: Color(0xFFE8ECF4))),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      // แสดงข้อความ Welcome... to see.... -------------
+                      Align(
+                        alignment: Alignment.centerLeft,
                         child: Text(
-                          'Or Login with',
-                          style: GoogleFonts.urbanist(
-                            fontSize: 13,
-                            color: const Color(0xFF6A707C),
+                          'Welecome to SAU! Glad',
+                          style: TextStyle(
+                            fontSize: MediaQuery.of(context).size.height * 0.03,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
-                      const Expanded(child: Divider(color: Color(0xFFE8ECF4))),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  const Row(
-                    children: [
-                      Expanded(
-                        child: _SocialImageBox(
-                          assetPath: 'assets/images/img_facebook.png',
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'to see you, Again!',
+                          style: TextStyle(
+                            fontSize: MediaQuery.of(context).size.height * 0.03,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: _SocialImageBox(
-                          assetPath: 'assets/images/img_google.png',
+                      SizedBox(
+                        height: 30,
+                      ),
+                      // ส่วนของการป้อน อีเมล์ และรหัสผ่าน -------------
+                      TextField(
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(),
+                          hintText: 'Enter your email',
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(140, 227, 227, 227),
                         ),
                       ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: _SocialImageBox(
-                          assetPath: 'assets/images/img_apple.png',
+                      SizedBox(
+                        height: 15,
+                      ),
+                      TextField(
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(),
+                          hintText: 'Enter your password',
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(140, 227, 227, 227),
+                          // suffixIcon: Icon(
+                          //   Icons.visibility_sharp,
+                          // ),
+                          suffixIcon: FaIcon(
+                            FontAwesomeIcons.lock,
+                            color: const Color.fromARGB(139, 116, 115, 115),
+                          ),
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 48),
-                  Center(
-                    child: RichText(
-                      text: TextSpan(
-                        style: GoogleFonts.urbanist(
-                          fontSize: 14,
-                          color: const Color(0xFF1E232C),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      // ส่วนของปุ่ม Forgot Password -------------
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () {
+                            // เปิดไป ForgotUi แบบย้อนกลับได้
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ForgotUi(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            'Forgot Password?',
+                            style: TextStyle(
+                              color: Colors.black,
+                            ),
+                          ),
                         ),
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      // ส่วนของปุ่ม Login -------------
+                      ElevatedButton(
+                        onPressed: () {},
+                        child: Text(
+                          'Login',
+                          style: TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.black,
+                          fixedSize: Size(
+                            MediaQuery.of(context).size.width,
+                            55.0,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 45,
+                      ),
+                      // แสดงข้อความ Or Login .....
+                      Text(
+                        'Or Login With',
+                      ),
+                      SizedBox(
+                        height: 45,
+                      ),
+                      // แสดง 3 ปุ่ม Social media วางเรียงแนวนอน
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const TextSpan(text: "Don't have an account? "),
-                          TextSpan(
-                            text: 'Register Now',
-                            style: GoogleFonts.urbanist(
-                              color: const Color(0xFF35C2C1),
-                              fontWeight: FontWeight.w700,
+                          OutlinedButton(
+                            onPressed: () {},
+                            child: Image.asset(
+                              'assets/images/img_facebook.png',
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              fixedSize: Size(
+                                MediaQuery.of(context).size.width * 0.25,
+                                55.0,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              side: BorderSide(
+                                color: Colors.blue,
+                              ),
+                            ),
+                          ),
+                          OutlinedButton(
+                            onPressed: () {},
+                            child: Image.asset(
+                              'assets/images/img_google.png',
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              fixedSize: Size(
+                                MediaQuery.of(context).size.width * 0.25,
+                                55.0,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              side: BorderSide(
+                                color: Colors.blue,
+                              ),
+                            ),
+                          ),
+                          OutlinedButton(
+                            onPressed: () {},
+                            child: Image.asset(
+                              'assets/images/img_apple.png',
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              fixedSize: Size(
+                                MediaQuery.of(context).size.width * 0.25,
+                                55.0,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              side: BorderSide(
+                                color: Colors.blue,
+                              ),
                             ),
                           ),
                         ],
                       ),
-                    ),
+                      Spacer(),
+                      // ส่วนของข้อความ Don't... และปุ่ม Regis .... ------------
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Don't have and account?",
+                          ),
+                          TextButton(
+                            onPressed: () {},
+                            child: Text(
+                              'Register Now',
+                              style: TextStyle(
+                                color: const Color.fromARGB(255, 13, 210, 197),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BackButton extends StatelessWidget {
-  final VoidCallback onTap;
-
-  const _BackButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: onTap,
-      child: Container(
-        width: 42,
-        height: 42,
-        decoration: BoxDecoration(
-          border: Border.all(color: const Color(0xFFE8ECF4)),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: const Icon(
-          Icons.arrow_back_ios_new_rounded,
-          size: 18,
-          color: Color(0xFF1E232C),
-        ),
-      ),
-    );
-  }
-}
-
-class _SocialImageBox extends StatelessWidget {
-  final String assetPath;
-
-  const _SocialImageBox({required this.assetPath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 52,
-      decoration: BoxDecoration(
-        border: Border.all(color: const Color(0xFFE8ECF4)),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Center(
-        child: Image.asset(
-          assetPath,
-          width: 24,
-          height: 24,
-          fit: BoxFit.contain,
-        ),
+          );
+        },
       ),
     );
   }

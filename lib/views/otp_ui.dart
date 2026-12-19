@@ -1,142 +1,177 @@
+// ignore_for_file: sized_box_for_whitespace, sort_child_properties_last
+ 
+import 'package:flutter_sau_welcome_app/views/new_password_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'new_password_ui.dart';
-
+ 
 class OtpUi extends StatefulWidget {
-  final String email;
-
-  const OtpUi({super.key, required this.email});
-
+  const OtpUi({super.key});
+ 
   @override
   State<OtpUi> createState() => _OtpUiState();
 }
-
+ 
 class _OtpUiState extends State<OtpUi> {
-  final List<TextEditingController> _controllers = List.generate(
-    4,
-    (_) => TextEditingController(),
-  );
-  final List<FocusNode> _focusNodes = List.generate(4, (_) => FocusNode());
-
-  @override
-  void dispose() {
-    for (final c in _controllers) {
-      c.dispose();
-    }
-    for (final f in _focusNodes) {
-      f.dispose();
-    }
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(
+            top: 65.5,
+            left: 35,
+            right: 35,
+            bottom: 30,
+          ),
+          child: Column(
+            children: [
+              // ส่วนของปุ่มย้อนกลับ ----------------
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton(
+                  onPressed: () {
+                    // ย้อนกลับไปหน้าก่อนหน้า
+                    Navigator.pop(context);
+                  },
+                  child: Icon(
+                    Icons.arrow_back_ios_new,
+                    size: 20,
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    fixedSize: Size(
+                      60.5,
+                      60.5,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 30,
+              ),
+              // ส่วนของข้อความ OTP... และ Enter the .... ----------------
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'OTP Verification',
+                  style: TextStyle(
+                    fontSize: MediaQuery.of(context).size.height * 0.03,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  "Enter the verification code we just sent on your",
+                  style: TextStyle(
+                    color: Colors.grey,
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  "email address.",
+                  style: TextStyle(
+                    color: Colors.grey,
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 30,
+              ),
+              // ส่วนของ Row ที่มีให้ป้อน 4 ช่อง ----------------
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  InkWell(
-                    borderRadius: BorderRadius.circular(12),
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xFFE8ECF4)),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        size: 18,
-                        color: Color(0xFF1E232C),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  Text(
-                    'OTP Verification',
-                    style: GoogleFonts.urbanist(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF1E232C),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Enter the verification code we just sent on your email address (${widget.email}).',
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      height: 1.5,
-                      color: const Color(0xFF8391A1),
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: List.generate(4, (i) {
-                      return SizedBox(
-                        width: 66,
-                        height: 62,
-                        child: TextField(
-                          controller: _controllers[i],
-                          focusNode: _focusNodes[i],
-                          maxLength: 1,
-                          textAlign: TextAlign.center,
-                          keyboardType: TextInputType.number,
-                          style: GoogleFonts.urbanist(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF1E232C),
+                  Container(
+                    width: 75,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.0),
                           ),
-                          decoration: const InputDecoration(counterText: ''),
-                          onChanged: (value) {
-                            if (value.isNotEmpty && i < 3) {
-                              _focusNodes[i + 1].requestFocus();
-                            } else if (value.isEmpty && i > 0) {
-                              _focusNodes[i - 1].requestFocus();
-                            }
-                          },
-                        ),
-                      );
-                    }),
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(163, 234, 234, 234)),
+                    ),
                   ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1E232C),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const NewPasswordUi()),
-                        );
-                      },
-                      child: Text(
-                        'Verify',
-                        style: GoogleFonts.urbanist(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                  Container(
+                    width: 75,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(163, 234, 234, 234)),
+                    ),
+                  ),
+                  Container(
+                    width: 75,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(163, 234, 234, 234)),
+                    ),
+                  ),
+                  Container(
+                    width: 75,
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(163, 234, 234, 234)),
                     ),
                   ),
                 ],
               ),
-            ),
+              SizedBox(
+                height: 30,
+              ),
+              // ส่วนของปุ่ม verify ----------------
+              ElevatedButton(
+                onPressed: () {
+                  // เปิดไปหน้าอจอ NewPasswordUi แบบย้อนกลับได้
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => NewPasswordUi(),
+                    ),
+                  );
+                },
+                child: Text(
+                  'Verify',
+                  style: TextStyle(
+                    color: Colors.white,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.black,
+                  fixedSize: Size(
+                    MediaQuery.of(context).size.width,
+                    55.0,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

@@ -1,130 +1,154 @@
+// ignore_for_file: sort_child_properties_last
+ 
+import 'package:flutter_sau_welcome_app/views/password_change_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'password_change_ui.dart';
-
+ 
 class NewPasswordUi extends StatefulWidget {
   const NewPasswordUi({super.key});
-
+ 
   @override
   State<NewPasswordUi> createState() => _NewPasswordUiState();
 }
-
+ 
 class _NewPasswordUiState extends State<NewPasswordUi> {
-  final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
-
-  @override
-  void dispose() {
-    _newPasswordController.dispose();
-    _confirmPasswordController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  InkWell(
-                    borderRadius: BorderRadius.circular(12),
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xFFE8ECF4)),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        size: 18,
-                        color: Color(0xFF1E232C),
-                      ),
-                    ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: IntrinsicHeight(
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    top: 65.5,
+                    left: 35,
+                    right: 35,
+                    bottom: 30,
                   ),
-                  const SizedBox(height: 28),
-                  Text(
-                    'Create new password',
-                    style: GoogleFonts.urbanist(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: const Color(0xFF1E232C),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Your new password must be unique from those previously used.',
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      height: 1.5,
-                      color: const Color(0xFF8391A1),
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  TextField(
-                    controller: _newPasswordController,
-                    obscureText: true,
-                    decoration: const InputDecoration(hintText: 'New Password'),
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: _confirmPasswordController,
-                    obscureText: true,
-                    decoration: const InputDecoration(hintText: 'Confirm Password'),
-                  ),
-                  const SizedBox(height: 28),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1E232C),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                  child: Column(
+                    children: [
+                      // ปุ่มย้อนกลับ -------------
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: OutlinedButton(
+                          onPressed: () {
+                            // ย้อนกลับไปหน้าก่อนหน้า
+                            Navigator.pop(context);
+                          },
+                          child: Icon(
+                            Icons.arrow_back_ios_new,
+                            size: 20,
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            fixedSize: Size(
+                              60.5,
+                              60.5,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
                         ),
                       ),
-                      onPressed: () {
-                        final pass = _newPasswordController.text;
-                        final confirm = _confirmPasswordController.text;
-                        if (pass.isEmpty || pass != confirm) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Please enter matching passwords.'),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      // ส่วนข้อความ Forgot ... และ Don't .....
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Create new password',
+                          style: TextStyle(
+                            fontSize: MediaQuery.of(context).size.height * 0.03,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          "Your new password must be unique form those",
+                          style: TextStyle(
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          "previously used.",
+                          style: TextStyle(
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      // ส่วนป้อนอีเมล์
+                      TextField(
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(),
+                          hintText: 'New Password',
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(140, 227, 227, 227),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      TextField(
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          border: OutlineInputBorder(),
+                          hintText: 'Confirm Password',
+                          contentPadding: EdgeInsets.all(20),
+                          filled: true,
+                          fillColor: const Color.fromARGB(140, 227, 227, 227),
+                        ),
+                      ),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      // สว่นปุ่ม Send Code
+                      ElevatedButton(
+                        onPressed: () {
+                          //เปิดไป PaswordChangeUi แบบย้อนกลับไม่ได้
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => PasswordChangeUi(),
                             ),
                           );
-                          return;
-                        }
-                        Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const PasswordChangeUi(),
+                        },
+                        child: Text(
+                          'Reset Password',
+                          style: TextStyle(
+                            color: Colors.white,
                           ),
-                          (route) => route.isFirst,
-                        );
-                      },
-                      child: Text(
-                        'Reset Password',
-                        style: GoogleFonts.urbanist(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.black,
+                          fixedSize: Size(
+                            MediaQuery.of(context).size.width,
+                            55.0,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

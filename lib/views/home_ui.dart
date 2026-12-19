@@ -1,6 +1,7 @@
+// ignore_for_file: sort_child_properties_last
+
+import 'package:flutter_sau_welcome_app/views/login_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'login_ui.dart';
 
 class HomeUi extends StatelessWidget {
   const HomeUi({super.key});
@@ -9,143 +10,119 @@ class HomeUi extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  const Spacer(),
-                  Center(
-                    child: Image.asset(
-                      'assets/images/img_dev1.png',
-                      height: 220,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => Container(
-                        height: 180,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF7F8F9),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: const Icon(
-                          Icons.developer_mode_rounded,
-                          size: 72,
-                          color: Color(0xFF1E232C),
-                        ),
-                      ),
-                    ),
+      body: Center(
+        child: Column(
+          children: [
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.15,
+            ),
+            Image.asset(
+              'assets/images/img_dev1.png',
+              width: MediaQuery.of(context).size.width * 0.58,
+              height: MediaQuery.of(context).size.width * 0.58,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.10,
+            ),
+            Image.asset(
+              'assets/images/img_dev2.png',
+              width: MediaQuery.of(context).size.width * 0.20,
+              height: MediaQuery.of(context).size.width * 0.20,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.04,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'SAU',
+                  style: TextStyle(
+                    fontSize: MediaQuery.of(context).size.height * 0.03,
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(height: 28),
-                  Center(
-                    child: Image.asset(
-                      'assets/images/img_dev2.png',
-                      height: 54,
-                      fit: BoxFit.contain,
-                    ),
+                ),
+                Text(
+                  'Developer',
+                  style: TextStyle(
+                    fontSize: MediaQuery.of(context).size.height * 0.03,
                   ),
-                  const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'SAU',
-                        style: GoogleFonts.urbanist(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800,
-                          color: const Color(0xFF1E232C),
-                        ),
-                      ),
-                      Text(
-                        'Developer',
-                        style: GoogleFonts.urbanist(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFF6A707C),
-                        ),
-                      ),
-                    ],
+                ),
+              ],
+            ),
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.04,
+            ),
+            // ปุ่ม ElevatedButton ที่มีพื้นหลังสีดำ มีข้อความว่า Login
+            ElevatedButton(
+              onPressed: () {
+                // เปิดไปหน้า loginUi แบบย้อนกลับได้
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:(context) => LoginUi(),
                   ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1E232C),
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const LoginUi()),
-                        );
-                      },
-                      child: Text(
-                        'Login',
-                        style: GoogleFonts.urbanist(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF1E232C),
-                        side: const BorderSide(color: Color(0xFF1E232C)),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Register screen is not in the spec.'),
-                          ),
-                        );
-                      },
-                      child: Text(
-                        'Register',
-                        style: GoogleFonts.urbanist(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    'Created by SAU Dev Team',
-                    style: GoogleFonts.urbanist(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: const Color(0xFF00A896),
-                    ),
-                  ),
-                  Text(
-                    'มหาวิทยาลัยเอเชียอาคเนย์',
-                    style: GoogleFonts.kanit(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: const Color(0xFF00A896),
-                    ),
-                  ),
-                ],
+                );
+              },
+              child: Text(
+                'Login',
+                style: TextStyle(
+                  color: Colors.white,
+                ),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.black,
+                fixedSize: Size(
+                  MediaQuery.of(context).size.width * 0.80,
+                  55.0,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
               ),
             ),
-          ),
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.022,
+            ),
+            // ปุ่ม OutlineButton ไม่มีพืนหลัง มีข้อความว่า Register
+            OutlinedButton(
+              onPressed: () {},
+              child: Text(
+                'Register',
+                style: TextStyle(
+                  color: Colors.black,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                fixedSize: Size(
+                  MediaQuery.of(context).size.width * 0.80,
+                  55.0,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+            ),
+            SizedBox(
+              height: MediaQuery.of(context).size.height * 0.022,
+            ),
+            Text(
+              'Created by SAU Team',
+              style: TextStyle(
+                color: const Color.fromARGB(255, 21, 218, 195),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              'มหาวิทยาลัยเอเชียอาคเนย์',
+              style: TextStyle(
+                color: const Color.fromARGB(255, 21, 218, 195),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
         ),
       ),
     );

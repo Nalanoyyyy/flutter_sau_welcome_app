@@ -1,56 +1,37 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_sau_welcome_app/views/home_ui.dart';
+import 'package:flutter_sau_welcome_app/views/password_change_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'views/home_ui.dart';
-
+import 'package:material_ui/material_ui.dart';
+ 
+//---------------------------------------------
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(const FlutterSauWelcomeApp());
+  runApp(
+    //เรียกใช้งานคลาสที่เรียกใช้ Widget หลักของแอป
+    FlutterSauWelcomeApp(),
+  );
 }
-
-class FlutterSauWelcomeApp extends StatelessWidget {
+ 
+//---------------------------------------------
+// คลาสที่เรียกใช้ Widget หลักของแอป คือ MaterialApp() นิยมเป็นคลาสแบบ Statefull
+class FlutterSauWelcomeApp extends StatefulWidget {
   const FlutterSauWelcomeApp({super.key});
-
+ 
+  @override
+  State<FlutterSauWelcomeApp> createState() => _FlutterSauWelcomeAppState();
+}
+ 
+class _FlutterSauWelcomeAppState extends State<FlutterSauWelcomeApp> {
   @override
   Widget build(BuildContext context) {
-    final textTheme = GoogleFonts.urbanistTextTheme();
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'SAU Developer',
+      home:   HomeUi(),
       theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: Colors.white,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1E232C),
-          surface: Colors.white,
-        ),
-        textTheme: textTheme,
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: const Color(0xFFF7F8F9),
-          hintStyle: GoogleFonts.urbanist(
-            color: const Color(0xFF8391A1),
-            fontSize: 14,
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 18,
-            vertical: 16,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Color(0xFFE8ECF4)),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Color(0xFF1E232C), width: 1.4),
-          ),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Color(0xFFE8ECF4)),
-          ),
+        //กำหนด font หลักเป็น Google Font ชื่อ Urbanist
+        textTheme: GoogleFonts.urbanistTextTheme(
+          Theme.of(context).textTheme,
         ),
       ),
-      home: const HomeUi(),
     );
   }
 }
